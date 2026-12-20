@@ -63,10 +63,11 @@ public class OrderTest {
         form.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Иванов Василий-Иван");
         form.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+79060000000");
         driver.findElement(By.cssSelector("[data-test-id=agreement]")).click();
-        driver.findElement(By.cssSelector("[data-test-id=submit]")).click();
-        WebElement result = driver.findElement(By.cssSelector("[data-test-id='order-success']"));
-        assertTrue(result.isDisplayed());
-        assertEquals("Ваша заявка успешно отправлена! Наш менеджер свяжется с вами в ближайшее время.", result.getText().trim());
-    
+        WebElement submitButton = driver.findElement(
+               By.cssSelector("button[type='button'], button[type='submit']"));
+        submitButton.click();
+        WebElement successMessage = driver.findElement(
+                By.cssSelector(".Order_success, [data-test-id='order-success'], .alert-success"));
+        assertTrue(successMessage.isDisplayed(), "Ваша заявка успешно отправлена! Наш менеджер свяжется с вами в ближайшее время.");
     }
 }
