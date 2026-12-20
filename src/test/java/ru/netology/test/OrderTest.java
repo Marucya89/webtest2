@@ -29,7 +29,7 @@ public class OrderTest {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--disable-dev-shm-usage");
         options.addArguments("--no-sandbox");
-        //options.addArguments("--headless");
+        options.addArguments("--headless");
         driver = new ChromeDriver(options);
 
         driver.get("http://localhost:9999");
@@ -63,10 +63,10 @@ public class OrderTest {
         form.findElement(By.cssSelector("[data-test-id='name'] input")).sendKeys("Иванов Василий-Иван");
         form.findElement(By.cssSelector("[data-test-id='phone'] input")).sendKeys("+79060000000");
         driver.findElement(By.cssSelector("[data-test-id=agreement]")).click();
-        //driver.findElement(By.cssSelector("[data-test-id=submit]")).click();
-        /*WebElement result = driver.findElement(By.cssSelector("[data-test-id='order-success']"));
+        driver.findElement(By.cssSelector("[data-test-id=submit]")).click();
+        WebElement result = driver.findElement(By.cssSelector("[data-test-id='order-success']"));
         assertTrue(result.isDisplayed());
         assertEquals("Ваша заявка успешно отправлена! Наш менеджер свяжется с вами в ближайшее время.", result.getText().trim());
-    }*/
+    
     }
 }
