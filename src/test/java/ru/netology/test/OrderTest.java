@@ -49,7 +49,10 @@ public class OrderTest {
         driver.findElement(By.cssSelector("[data-test-id=agreement]")).click();
         driver.findElement(By.cssSelector("button[type='button']")).click();
         WebElement successMessage = driver.findElement(By.cssSelector("[data-test-id='order-success']"));
-        assertTrue(successMessage.isDisplayed(), "Ваша заявка успешно отправлена! Наш менеджер свяжется с вами в ближайшее время.");
+        assertTrue(successMessage.isDisplayed());
+        assertEquals("Ваша заявка успешно отправлена! Наш менеджер свяжется с вами в ближайшее время.",successMessage.getText().trim());
+
+
     }
     
 }
